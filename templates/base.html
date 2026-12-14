@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Agenda de Contatos{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="container">
+            <h1>Agenda de Contatos</h1>
+            <nav>
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('contacts.index') }}">Início</a>
+                    <a href="{{ url_for('contacts.cadastrar') }}">Cadastrar</a>
+                    <a href="{{ url_for('contacts.buscar') }}">Buscar</a>
+                    <span class="usuario">Olá, {{ session.get('user_name') }}</span>
+                    <form action="{{ url_for('auth.logout') }}" method="POST">
+                        <button class="sair" type="submit">Sair</button>
+                    </form>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}">Entrar</a>
+                    <a href="{{ url_for('auth.register') }}">Criar conta</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% for categoria, mensagem in mensagens %}
+                <div class="mensagem {{ categoria }}">{{ mensagem }}</div>
+            {% endfor %}
+        {% endwith %}
+        {% block conteudo %}{% endblock %}
+    </main>
+</body>
+</html>
